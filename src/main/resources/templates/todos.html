@@ -51,6 +51,10 @@
         <a class="btn sub" th:unless="${trashView}"
             th:href="@{/api/todos.csv(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted})}"
             download="todos.csv">CSVダウンロード</a>
+        <a class="btn sub" th:unless="${trashView}"
+            th:href="@{/export/excel(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted})}">Excelダウンロード</a>
+        <a class="btn sub" th:unless="${trashView}"
+            th:href="@{/export/pdf(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted})}">PDFダウンロード</a>
         </div>
 
         <p th:if="${#lists.isEmpty(todos)}">条件に一致するやることはありません</p>
